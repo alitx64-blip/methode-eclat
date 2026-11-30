@@ -10,7 +10,8 @@
   <meta name="theme-color" content="#10243e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <script defer src="app.js?v=20260920-11"></script>
+  <script defer src="stats.js?v=20261130-stats"></script>
+  <script defer src="app.js?v=20261130-stats"></script>
 </head>
 <body>
 
@@ -113,6 +114,11 @@
     <p class="eyebrow">Confidentialité</p>
     <h2>Vos réponses restent ici</h2>
     <p>Elles sont conservées uniquement dans ce navigateur sur cet appareil. Si vous choisissez de générer la synthèse approfondie, seules les réponses utiles sont transmises temporairement au service d’IA pour produire le texte ; ÉCLAT ne les stocke pas côté serveur.</p>
+    <div id="statsPrivacy" hidden>
+      <p>La fréquentation, les démarrages et les fins de parcours peuvent être comptés sans cookie de mesure. Le compteur ne reçoit aucune réponse.</p>
+      <button id="statsPreference" class="secondary" type="button">Désactiver la mesure d’audience</button>
+      <p id="statsPreferenceStatus" role="status"></p>
+    </div>
   </dialog>
 
   <!-- Modale Respiration / Cohérence Cardiaque -->

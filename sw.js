@@ -1,9 +1,10 @@
-const CACHE_NAME = 'eclat-cache-v24';
+const CACHE_NAME = 'eclat-cache-v25';
 const ASSETS = [
   './',
   './index.html',
   './styles.css?v=20260920-6',
-  './app.js?v=20260920-11',
+  './app.js?v=20261130-stats',
+  './stats.js?v=20261130-stats',
   './favicon.svg',
   './manifest.json'
 ];

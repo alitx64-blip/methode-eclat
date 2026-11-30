@@ -5,6 +5,7 @@ const files = [
   "index.html",
   "connexion.html",
   "app.js",
+  "stats.js",
   "styles.css",
   "favicon.svg",
   "manifest.json",

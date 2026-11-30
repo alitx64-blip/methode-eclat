@@ -583,7 +583,8 @@ function questionUsefulness(question, stepIndex, coverage, a = state.answers) {
   if (id === "connectionNuance" && !includesAny(a.connectionResonance, ["En partie"])) return -1;
   if (["quality", "choiceResource"].includes(id) && coverage.resource) return -1;
   if (id === "newChoice" && coverage.choice) return -1;
-  if (id === "action" && hasText(a.action)) return -1;\n  if (id === "actionSmall" && coverage.action) return -1;
+  if (id === "action" && hasText(a.action)) return -1;
+  if (id === "actionSmall" && coverage.action) return -1;
   if (id === "successEvidence" && !coverage.action) return -1;
   return score;
 }
@@ -1779,8 +1780,11 @@ function collect() {
 }
 
 function start(fresh = false) {
-  if (fresh) {
-    state = freshState();
+  if (fresh) state = freshState();
+  if (!state.completedAt && !state.statsStarted && window.eclatStats?.("eclat_start")) {
+    state.statsStarted = true;
+    save();
+  } else if (fresh) {
     save();
   }
   const nameInput = $("#sessionName");
@@ -1823,8 +1827,10 @@ function renderSummary(complete = false) {
   const a = state.answers;
   const conclusion = buildConclusion(a);
   if (complete) {
+    const firstCompletion = !state.completedAt;
     state.conclusion = conclusion;
     archiveCompletedSession();
+    if (firstCompletion) window.eclatStats?.("eclat_complete");
   }
 
   const opening = firstMeaningful(a.reason, a.difficulty);
